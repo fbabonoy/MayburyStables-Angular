@@ -1,0 +1,56 @@
+<div class="w-full h-[600px] relative bg-[url(/images/header.jpg)] bg-cover bg-center text-white">
+  <!-- Navbar with minimal background -->
+  <nav class="flex justify-between items-center py-4 px-6 absolute top-0 w-full z-20 bg-black/10 backdrop-blur-sm">
+    <!-- Logo Left -->
+    <div>
+      <a routerLink="/">
+        <img src="/images/logoDark.png" alt="Maybury Stables" class="h-12 w-auto">
+      </a>
+    </div>
+    
+    <!-- Menu Right -->
+    <div class="flex space-x-6">
+      <!-- About us dropdown -->
+      <div class="relative group">
+        <button class="text-white hover:text-orange-400 font-semibold drop-shadow-lg text-base">About us</button>
+        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+          <a routerLink="/team" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-orange-400 rounded-t-lg">Meet the Team</a>
+          <a routerLink="/meet-the-herd" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-orange-400 rounded-b-lg">Meet the Herd</a>
+        </div>
+      </div>
+      
+      <!-- Services dropdown -->
+      <div class="relative group">
+        <button class="text-white hover:text-orange-400 font-semibold drop-shadow-lg text-base">Services</button>
+        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+          <a routerLink="/camps" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-orange-400 rounded-t-lg">Camps</a>
+          <a routerLink="/pony-rides" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-orange-400">Pony Rides</a>
+          <a routerLink="/trail-rides" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-orange-400">Trail Rides</a>
+          <a routerLink="/lessons" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-orange-400 rounded-b-lg">Riding Lessons</a>
+        </div>
+      </div>
+      
+      <a routerLink="/faqs" class="text-white hover:text-orange-400 font-semibold drop-shadow-lg text-base">FAQ</a>
+      <a routerLink="/contact" class="text-white hover:text-orange-400 font-semibold drop-shadow-lg text-base">Contact us</a>
+    </div>
+  </nav>
+  
+  <!-- SADDLE UP Banner -->
+  <div *ngIf="displayBanner" class="absolute bottom-16 right-8 md:right-16 lg:right-20 bg-red-900 bg-opacity-95 p-6 md:p-8 lg:p-10 rounded-xl shadow-2xl max-w-sm md:max-w-md lg:max-w-lg">
+    <div class="text-white">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2 leading-tight">SADDLE UP!</h1>
+      <h2 class="text-xl md:text-2xl lg:text-3xl font-bold mb-4 md:mb-6 text-orange-200">START RIDING!</h2>
+      
+      <p class="text-sm md:text-base lg:text-lg mb-6 md:mb-8 leading-relaxed">
+        Welcome to Maybury Stables! We offer trail rides, riding lessons, and a unique youth equestrian summer camp where campers can explore their independence while enjoying a fun-filled experience.
+      </p>
+      
+      <a routerLink="/book-now" class="inline-block bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 md:px-8 md:py-4 rounded-lg font-semibold text-sm md:text-base transition-colors duration-200 shadow-lg hover:shadow-xl">
+        Book Today
+      </a>
+    </div>
+  </div>
+  
+  <!-- Title -->
+  <h1 *ngIf="title" class="absolute bottom-32 left-1/2 transform -translate-x-1/2 text-3xl md:text-4xl lg:text-5xl font-bold text-center">{{title}}</h1>
+</div>

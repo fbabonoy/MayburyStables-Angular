@@ -1,0 +1,16 @@
+<div class="bg-teal-800 mx-8 my-8 p-8 rounded-2xl">
+  <div class="text-center text-white mb-8">
+    <h2 class="text-4xl font-bold mb-4">{{aboutUs?.title}}</h2>
+    <p class="text-xl max-w-4xl mx-auto leading-relaxed mb-8">{{aboutUs?.description}}</p>
+  </div>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div *ngFor="let service of services; trackBy: trackByTitle" class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 group">
+      <img [src]="service.img" [alt]="service.title" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-300">
+      <div class="p-6">
+        <h3 class="text-2xl font-bold mb-3 text-gray-800 group-hover:text-orange-600 transition-colors">{{service.title}}</h3>
+        <p class="text-gray-600 leading-relaxed">{{service.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
